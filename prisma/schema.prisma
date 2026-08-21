@@ -1,0 +1,267 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Agent {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  team_type       String
+  team_id         String?  @db.ObjectId
+  email           String   @unique
+  hashed_password String?
+  role            String   @default("agent")
+  is_logged_in    Boolean  @default(false)
+  last_login_at   DateTime?
+  created_at      DateTime @default(now())
+  calls           Call[]
+
+  isEmailVerified Boolean  @default(false)
+  status          String   @default("active") // active | suspended
+  refreshTokens   RefreshToken[]
+  emailOTPs       EmailOTP[]
+  lastWorkspaceId String?  @db.ObjectId
+  lastTeamId      String?  @db.ObjectId
+  workspaceMemberships WorkspaceMember[]
+}
+
+model RefreshToken {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  agentId     String   @db.ObjectId
+  agent       Agent    @relation(fields: [agentId], references: [id])
+  tokenHash   String
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  device      String?
+  ip          String?
+  isRevoked   Boolean  @default(false)
+  revokedAt   DateTime?
+}
+
+model EmailOTP {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  agentId   String   @db.ObjectId
+  agent     Agent    @relation(fields: [agentId], references: [id])
+  otpHash   String
+  purpose   String               // "email_verify" | "password_reset"
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  isUsed    Boolean  @default(false)
+}
+
+model Workspace {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  name             String
+  slug             String   @unique
+  description      String?
+  logoUrl          String?
+  status           String   @default("ACTIVE") // ACTIVE | ARCHIVED
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  members          WorkspaceMember[]
+  teams            Team[]
+  calls            Call[]
+  invitations      WorkspaceInvitation[]
+  roles            Role[]
+  cachedAIInsights Json?
+  auditLogs        AuditLog[]
+}
+
+model Role {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  workspaceId String    @db.ObjectId
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  key         String                        // immutable slug, e.g. "qa_reviewer"
+  name        String
+  description String?
+  baseRoleKey String?                       // system-role template this was cloned from
+  permissions String[]  @default([])
+  createdBy   String    @db.ObjectId
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([workspaceId, key])
+}
+
+model WorkspaceInvitation {
+  id                 String    @id @default(auto()) @map("_id") @db.ObjectId
+  workspaceId        String    @db.ObjectId
+  workspace          Workspace @relation(fields: [workspaceId], references: [id])
+  invitedEmail       String
+  token              String    @unique
+  role               String    @default("MEMBER")     // OWNER | ADMIN | TEAM_LEAD | MEMBER | VIEWER
+  grantedPermissions String[]  @default([])
+  revokedPermissions String[]  @default([])
+  status             String    @default("PENDING")    // PENDING | ACCEPTED | CANCELLED | EXPIRED
+  invitedById        String    @db.ObjectId           // manager who created the invite
+  teamId             String?   @db.ObjectId
+  expiresAt          DateTime
+  createdAt          DateTime  @default(now())
+}
+
+model AuditLog {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  workspaceId  String?   @db.ObjectId
+  workspace    Workspace? @relation(fields: [workspaceId], references: [id])
+  actorId      String    @db.ObjectId
+  actorName    String
+  actorEmail   String
+  action       String                        // e.g. "call.delete", "member.invite", "auth.login"
+  resourceType String                        // e.g. "call", "member", "workspace", "auth"
+  resourceId   String?
+  metadata     Json?
+  ip           String?
+  createdAt    DateTime  @default(now())
+
+  @@index([workspaceId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model WorkspaceMember {
+  id                 String       @id @default(auto()) @map("_id") @db.ObjectId
+  workspaceId        String       @db.ObjectId
+  workspace          Workspace    @relation(fields: [workspaceId], references: [id])
+  agentId            String       @db.ObjectId
+  agent              Agent        @relation(fields: [agentId], references: [id])
+  role               String       @default("MEMBER")     // OWNER | ADMIN | TEAM_LEAD | MEMBER | VIEWER
+  grantedPermissions String[]     @default([])
+  revokedPermissions String[]     @default([])
+  status             String       @default("ACTIVE")     // PENDING | ACTIVE | REMOVED
+  joinedAt           DateTime     @default(now())
+  teamMemberships    TeamMember[]
+
+  @@unique([workspaceId, agentId])
+}
+
+
+model Team {
+  id                 String    @id @default(auto()) @map("_id") @db.ObjectId
+  workspaceId        String    @db.ObjectId
+  workspace          Workspace @relation(fields: [workspaceId], references: [id])
+  name               String
+  description        String?
+  color              String?
+  teamType           String    @default("CUSTOM") // SALES | SUPPORT | COLLECTIONS | QA | CUSTOM
+  defaultScorecardId String?   @db.ObjectId
+  defaultPromptId    String?   @db.ObjectId
+  defaultLanguage    String?   @default("en")
+  isActive           Boolean   @default(true)
+  createdBy          String    @db.ObjectId
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  members            TeamMember[]
+  questions          TeamQuestion[]
+  suggestedQuestions SuggestedQuestion[]
+  calls              Call[]
+  cachedAIInsights   Json?
+}
+
+model TeamQuestion {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  teamId       String   @db.ObjectId
+  team         Team     @relation(fields: [teamId], references: [id])
+  /// Short display title (e.g. "Empathy & Tone"). Falls back to text when absent.
+  name         String?
+  /// The plain-text question or prompt text.
+  text         String
+  /// Detailed description of what the evaluator should look for (defaults to text).
+  description  String?
+  /// Relative importance weight used in the weighted-average overall score (0-100).
+  weight       Float    @default(5)
+  /// Four-tier scoring guide with keys "9-10", "6-8", "3-5", "0-2".
+  scoringGuide Json?
+  addedById    String   @db.ObjectId
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SuggestedQuestion {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  teamId    String   @db.ObjectId
+  team      Team     @relation(fields: [teamId], references: [id])
+  callId    String   @db.ObjectId
+  call      Call     @relation(fields: [callId], references: [id], onDelete: Cascade)
+  text      String
+  context   String?
+  status    String   @default("pending") // pending | added | dismissed
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TeamMember {
+  id                String          @id @default(auto()) @map("_id") @db.ObjectId
+  teamId            String          @db.ObjectId
+  team              Team            @relation(fields: [teamId], references: [id])
+  workspaceMemberId String          @db.ObjectId
+  workspaceMember   WorkspaceMember @relation(fields: [workspaceMemberId], references: [id])
+  roleInTeam        String          @default("AGENT") // AGENT | TEAM_LEAD | QA_REVIEWER
+  joinedAt          DateTime        @default(now())
+  isActive          Boolean         @default(true)
+
+  @@unique([teamId, workspaceMemberId])
+}
+
+model Call {
+  id                  String           @id @default(auto()) @map("_id") @db.ObjectId
+  external_call_id    String?
+  agent_id            String           @db.ObjectId
+  agent               Agent            @relation(fields: [agent_id], references: [id])
+  call_date           DateTime
+  duration_seconds    Int?
+  call_type           String?
+  team_type           String?
+  teamId              String?          @db.ObjectId
+  team                Team?            @relation(fields: [teamId], references: [id])
+  audio_url           String?
+  processing_status   String           @default("queued")
+  overall_score       Float?
+  flagged_for_review  Boolean          @default(false)
+  coaching_suggestions  Json?
+  suggestion_language   String?
+  audio_hash          String?
+  /**
+   * Fingerprint of the exact question set an analysis was scored against
+   * (canonical rubricIds + sorted customQuestions + resolved team-question
+   * ids). Included in the analyze-call cache lookup alongside audio_hash so
+   * that re-uploading the same audio under a different rubric/team selection
+   * runs a fresh analysis instead of returning a cached call's topic set with
+   * newly-selected questions left unscored. Nullable because rows written
+   * before this field existed have no value to match against.
+   */
+  question_set_hash   String?
+  audio_file_path     String?
+  created_at          DateTime         @default(now())
+  workspaceId         String?          @db.ObjectId
+  workspace           Workspace?       @relation(fields: [workspaceId], references: [id])
+  transcript          Transcript?
+  call_score          CallScore?
+  suggestedQuestions  SuggestedQuestion[]
+  agent_name_override String?
+  customer_name       String?
+  customer_mobile     String?
+}
+
+model Transcript {
+  id                        String  @id @default(auto()) @map("_id") @db.ObjectId
+  call_id                   String  @unique @db.ObjectId
+  call                      Call    @relation(fields: [call_id], references: [id], onDelete: Cascade)
+  raw_transcript            String?
+  diarized_transcript       Json?
+  normalized_transcript     String?
+  language_detected         String?
+  executive_summary         String?
+  ai_generated_suggestions  Json?
+  acoustic_analysis         Json?
+}
+
+model CallScore {
+  id        String   @id @map("_id") @db.ObjectId
+  call      Call     @relation(fields: [id], references: [id], onDelete: Cascade)
+  teams     Json
+  scored_at DateTime @default(now())
+}

@@ -1,0 +1,138 @@
+{
+  "rubric_id": "qa_v1",
+  "team_type": "qa",
+  "version": "1.0",
+  "calibration_examples": [],
+  "parameters": [
+    {
+      "id": "P-QA1",
+      "name": "Current QA Handling",
+      "weight": 10,
+      "description": "Did the agent ask about the prospect's current QA processes, tools, and testing setup across products or projects?",
+      "scoring_guide": {
+        "9-10": "Thoroughly explored current testing methodologies, team structure, and test coverage across products.\nExpected Answer: \"We currently have 5 manual testers and some Cypress tests, but no dedicated mobile QA.\"",
+        "6-8": "Asked about QA handling generally, but didn't probe into specific methodologies or toolchains.\nExpected Answer: \"We do most testing in-house with developers and two QA engineers.\"",
+        "3-5": "Briefly or casually touched on testing without obtaining a clear picture.\nExpected Answer: \"We test before releases.\"",
+        "0-2": "Did not ask how testing/QA is currently managed.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA2",
+      "name": "Testing Challenges & Gaps",
+      "weight": 12,
+      "description": "Did the agent identify key bottlenecks, pain points, release delays, or defect escapes?",
+      "scoring_guide": {
+        "9-10": "Uncovered specific high-impact bottlenecks, defect escape rates, or release velocity challenges.\nExpected Answer: \"Our biggest bottleneck is regression testing before major releases taking over a week.\"",
+        "6-8": "Identified general pain points (e.g. lack of time) but did not drill into specific root causes.\nExpected Answer: \"We struggle to keep up with testing speed during sprint ends.\"",
+        "3-5": "Touched on challenges superficially without identifying concrete gaps.\nExpected Answer: \"Testing is sometimes slow.\"",
+        "0-2": "Failed to ask about testing challenges or gaps.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA3",
+      "name": "Internal vs External QA",
+      "weight": 10,
+      "description": "Did the agent ask whether testing is done in-house or with vendor/outsourcing partners?",
+      "scoring_guide": {
+        "9-10": "Clarified internal vs external team ratio, past vendor experiences, and current engagement model.\nExpected Answer: \"We handle core web internally, but outsource performance and penetration testing to partners.\"",
+        "6-8": "Asked if they use external vendors, but did not explore satisfaction or current vendor setup.\nExpected Answer: \"We have used external contractors in the past.\"",
+        "3-5": "Vaguely mentioned vendor partnerships without getting a clear answer.\nExpected Answer: \"Mostly internal.\"",
+        "0-2": "Did not ask about internal vs external QA split.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA4",
+      "name": "Partnership Ecosystem",
+      "weight": 8,
+      "description": "Did the agent inquire about preferred vendor lists, procurement processes, or urgent capacity bursting?",
+      "scoring_guide": {
+        "9-10": "Understood the full vendor/partner ecosystem, rate cards, and mechanisms for surge/urgent staffing.\nExpected Answer: \"We work through an approved vendor list with two staffing agencies for urgent project spikes.\"",
+        "6-8": "Asked about outsourcing urgent needs, but didn't clarify procurement/partner criteria.\nExpected Answer: \"We bring in contractors when there is an urgent crunch.\"",
+        "3-5": "Briefly mentioned urgent capacity without discussing existing partner relationships.\nExpected Answer: \"We sometimes hire freelancers.\"",
+        "0-2": "Did not explore the partnership ecosystem.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA5",
+      "name": "Openness to Ecosystem",
+      "weight": 8,
+      "description": "Did the agent assess prospect openness to establishing or expanding a QA vendor partnership?",
+      "scoring_guide": {
+        "9-10": "Gauged explicit willingness, timeline, and criteria for adding a new partner to their ecosystem.\nExpected Answer: \"We are actively open to evaluating specialized QA partners who can onboard in under two weeks.\"",
+        "6-8": "Assessed interest in exploring a partnership at a high level.\nExpected Answer: \"We might be open to exploring partners if the need arises.\"",
+        "3-5": "Mentioned partnership options vaguely without establishing prospect appetite.\nExpected Answer: \"Maybe in the future.\"",
+        "0-2": "Did not evaluate interest in exploring partner relationships.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA6",
+      "name": "Upcoming Projects & Releases",
+      "weight": 12,
+      "description": "Did the agent identify concrete upcoming initiatives, timeline, or capacity crunch dates?",
+      "scoring_guide": {
+        "9-10": "Identified specific upcoming projects, planned release timelines, and exact capacity/skill requirements.\nExpected Answer: \"We are launching our new iOS/Android app in Q3 and will need dedicated mobile automation specialists.\"",
+        "6-8": "Identified an upcoming project, but dates or scope were left somewhat vague.\nExpected Answer: \"We have a major platform revamp coming up later this year.\"",
+        "3-5": "Asked generally about future plans without tying to specific QA needs.\nExpected Answer: \"We are always releasing features.\"",
+        "0-2": "Did not ask about upcoming projects or capacity requirements.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA7",
+      "name": "Relevant QA Areas",
+      "weight": 10,
+      "description": "Did the agent qualify specific technical domains (automation, performance, security, mobile, API)?",
+      "scoring_guide": {
+        "9-10": "Mapped exact testing specializations (e.g. Cypress/Playwright automation, JMeter load testing, mobile matrix).\nExpected Answer: \"Our primary priority is building an API test automation suite and mobile regression tests.\"",
+        "6-8": "Identified main focus areas (e.g. manual vs automation) without deep-diving into tech stack.\nExpected Answer: \"Automation and performance testing are most relevant for us right now.\"",
+        "3-5": "Listed a few testing types without confirming which are priority.\nExpected Answer: \"A mix of manual and automation.\"",
+        "0-2": "Did not determine which testing domains are relevant.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA8",
+      "name": "Partner Evaluation Priorities",
+      "weight": 10,
+      "description": "Did the agent determine decision criteria (technical capability, onboarding speed, flexibility, cost)?",
+      "scoring_guide": {
+        "9-10": "Rank-ordered key decision factors (speed, quality, cost, domain knowledge) with clear prospect rationale.\nExpected Answer: \"Technical expertise in Playwright and speed of onboarding are top priorities; cost is secondary.\"",
+        "6-8": "Identified 1-2 important criteria but did not explore trade-offs or priorities.\nExpected Answer: \"Technical skills and flexibility are the most important for us.\"",
+        "3-5": "Briefly asked what matters most without getting specific priorities.\nExpected Answer: \"Good quality at a reasonable price.\"",
+        "0-2": "Did not ask about decision criteria for partner selection.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA9",
+      "name": "Opportunity for QAble",
+      "weight": 12,
+      "description": "Did the agent directly propose a fit for QAble and test prospect alignment on next steps?",
+      "scoring_guide": {
+        "9-10": "Secured clear prospect agreement on a specific project or pilot where QAble can add value.\nExpected Answer: \"Yes, our upcoming Q3 mobile app release could be a great fit for a QAble pilot.\"",
+        "6-8": "Proposed QAble support and received general interest, but didn't tie to a concrete project.\nExpected Answer: \"Yes, I think there could be potential for QAble to help us down the road.\"",
+        "3-5": "Vaguely suggested working together without checking alignment.\nExpected Answer: \"Send over your information and we will take a look.\"",
+        "0-2": "Did not test for a mutual opportunity or pitch QAble fit.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-QA10",
+      "name": "Decision & Onboarding Process",
+      "weight": 8,
+      "description": "Did the agent map decision makers, evaluation milestones, procurement steps, and onboarding timeline?",
+      "scoring_guide": {
+        "9-10": "Mapped all stakeholders (engineering lead, VP, procurement), timeline, and onboarding prerequisites.\nExpected Answer: \"Our VP of Engineering and Head of QA will review the proposal, followed by a 2-week vendor security check.\"",
+        "6-8": "Identified key decision makers, but evaluation steps or timeline remained vague.\nExpected Answer: \"I would need to involve my Engineering Director and Procurement.\"",
+        "3-5": "Asked who is involved without understanding the evaluation process.\nExpected Answer: \"My manager would make the final call.\"",
+        "0-2": "Did not ask about stakeholders or the onboarding/evaluation process.\nExpected Answer: \"\""
+      },
+      "requires_evidence": true
+    }
+  ]
+}

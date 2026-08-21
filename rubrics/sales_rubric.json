@@ -1,0 +1,138 @@
+{
+  "rubric_id": "sales_v1",
+  "team_type": "sales",
+  "version": "1.0",
+  "calibration_examples": [],
+  "parameters": [
+    {
+      "id": "P-S1",
+      "name": "Requirement Understanding & Opportunity Identification",
+      "weight": 10,
+      "description": "Did the advisor accurately understand the partner's requirement and identify the relevant sales opportunity arising from it?",
+      "scoring_guide": {
+        "9-10": "Correctly captured the partner's stated requirement and explicitly named the specific sales opportunity it creates.",
+        "6-8": "Understood the requirement but identified the opportunity only partially or in generic terms.",
+        "3-5": "Misread part of the requirement, or noted a requirement without connecting it to any opportunity.",
+        "0-2": "Failed to understand the requirement, or missed the opportunity entirely."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S2",
+      "name": "Contextual Opportunity Discussion",
+      "weight": 10,
+      "description": "Did the advisor understand this opportunity in the context of the overall conversation and engage in an appropriate discussion around it?",
+      "scoring_guide": {
+        "9-10": "Discussed the opportunity in a way that clearly tied back to everything said earlier in the call, with a relevant and well-developed discussion.",
+        "6-8": "Discussed the opportunity appropriately but with only a loose connection to the rest of the conversation.",
+        "3-5": "Raised the opportunity in isolation, barely engaging in discussion around it.",
+        "0-2": "Ignored the surrounding context entirely or did not discuss the opportunity at all."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S3",
+      "name": "Brand / Product Selection & Positioning",
+      "weight": 10,
+      "description": "Did the advisor discuss the appropriate brand/product and position it relevantly during the conversation?",
+      "scoring_guide": {
+        "9-10": "Selected the correct brand/product for the situation and positioned it clearly and relevantly at the right point in the call.",
+        "6-8": "Discussed a suitable brand/product but positioning was somewhat generic or poorly timed.",
+        "3-5": "Mentioned a brand/product that was only loosely appropriate, with weak or unclear positioning.",
+        "0-2": "Discussed the wrong brand/product, or did not position any product at all."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S4",
+      "name": "Requirement-Linked Product Information",
+      "weight": 10,
+      "description": "Did the advisor position the product in relation to the partner's specific requirement and communicate relevant, accurate product information?",
+      "scoring_guide": {
+        "9-10": "Clearly linked the product to the partner's specific requirement and gave accurate, relevant product information.",
+        "6-8": "Connected the product to the requirement but included some generic or incomplete information.",
+        "3-5": "Gave product information with little connection to the specific requirement, or included minor inaccuracies.",
+        "0-2": "Provided inaccurate or irrelevant product information with no link to the partner's requirement."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S5",
+      "name": "Communication Quality & Engagement",
+      "weight": 10,
+      "description": "Did the advisor maintain good communication quality and engage appropriately with the partner throughout the call?",
+      "scoring_guide": {
+        "9-10": "Communicated clearly and confidently throughout, staying engaged and attentive to the partner for the entire call.",
+        "6-8": "Communicated adequately with generally good engagement, but with occasional lapses in clarity or attentiveness.",
+        "3-5": "Communication was unclear or engagement was inconsistent for a significant part of the call.",
+        "0-2": "Poor communication quality or largely disengaged from the partner throughout the call."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S6",
+      "name": "Two-Way Interaction",
+      "weight": 10,
+      "description": "Did the advisor interact appropriately at relevant points during the call and ensure it remained a two-way conversation?",
+      "scoring_guide": {
+        "9-10": "Consistently interacted at relevant points, prompting and responding to the partner so the call stayed a genuine two-way conversation.",
+        "6-8": "Interacted appropriately for most of the call but let some stretches become one-sided.",
+        "3-5": "Interaction was sparse or poorly timed, with the call leaning one-sided for extended periods.",
+        "0-2": "Talked at the partner with little to no two-way interaction throughout the call."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S7",
+      "name": "Objection Understanding & Rebuttal",
+      "weight": 10,
+      "description": "Did the advisor understand the partner's objection and address it appropriately with a relevant rebuttal?",
+      "scoring_guide": {
+        "9-10": "Correctly identified the partner's objection and addressed it with a clear, relevant rebuttal.",
+        "6-8": "Understood the objection but the rebuttal was only partially relevant or somewhat generic.",
+        "3-5": "Misunderstood part of the objection, or gave a rebuttal that only loosely addressed it.",
+        "0-2": "Failed to understand the objection, or gave no rebuttal at all."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S8",
+      "name": "Objection Relevance & Progress to Resolution",
+      "weight": 10,
+      "description": "Was the advisor's response relevant to the specific objection raised, and did the advisor attempt to move the conversation towards resolution?",
+      "scoring_guide": {
+        "9-10": "Response was directly relevant to the specific objection and clearly moved the conversation towards resolution.",
+        "6-8": "Response was relevant but the attempt to progress towards resolution was only partial.",
+        "3-5": "Response was only loosely relevant to the objection, with little attempt to move towards resolution.",
+        "0-2": "Response was irrelevant to the objection, or the advisor made no attempt to move towards resolution."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S9",
+      "name": "Concern Resolution & Follow-Up Identification",
+      "weight": 10,
+      "description": "Did the advisor provide an appropriate response to resolve the partner's concern, including identifying any required follow-up?",
+      "scoring_guide": {
+        "9-10": "Resolved the partner's concern appropriately and clearly identified any follow-up that was required.",
+        "6-8": "Addressed the concern adequately but was vague about, or only partially identified, the needed follow-up.",
+        "3-5": "Gave a weak response to the concern and did not identify required follow-up.",
+        "0-2": "Did not address the partner's concern, or provided no response at all."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-S10",
+      "name": "Follow-Up Commitment & Call Closure",
+      "weight": 10,
+      "description": "Did the advisor commit to the necessary follow-up action and close the call with an appropriate next step?",
+      "scoring_guide": {
+        "9-10": "Clearly committed to the necessary follow-up action and closed the call with a specific, appropriate next step.",
+        "6-8": "Committed to follow-up and closed the call, but the next step was somewhat vague.",
+        "3-5": "Mentioned follow-up only in passing and closed the call without a clear next step.",
+        "0-2": "Made no commitment to follow-up and closed the call with no next step at all."
+      },
+      "requires_evidence": true
+    }
+  ]
+}

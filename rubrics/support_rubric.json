@@ -1,0 +1,138 @@
+{
+  "rubric_id": "support_v1",
+  "team_type": "support",
+  "version": "1.0",
+  "calibration_examples": [],
+  "parameters": [
+    {
+      "id": "P-T1",
+      "name": "Greeting & Verification",
+      "weight": 8,
+      "description": "Could you tell me how you're currently handling QA and testing across your products or projects?",
+      "scoring_guide": {
+        "9-10": "Flawless greeting, stated name clearly, and correctly verified customer identity.",
+        "6-8": "Good greeting but rushed through the verification process or missed a minor detail.",
+        "3-5": "Missed either the standard greeting or name, and partially verified identity.",
+        "0-2": "No proper greeting, didn't state name, or failed to verify identity."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T2",
+      "name": "Problem Understanding",
+      "weight": 15,
+      "description": "What are the biggest challenges or gaps your team currently faces from a testing perspective?",
+      "scoring_guide": {
+        "9-10": "Listened attentively without interrupting and accurately summarized the issue back to the customer.",
+        "6-8": "Listened well but didn't explicitly summarize the issue back to confirm.",
+        "3-5": "Interrupted slightly or misunderstood parts of the problem initially.",
+        "0-2": "Constantly interrupted, made wrong assumptions, or completely misunderstood the problem."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T3",
+      "name": "Empathy & Tone",
+      "weight": 12,
+      "description": "Do you handle everything internally, or do you also work with external QA partners when needed?",
+      "scoring_guide": {
+        "9-10": "Highly empathetic, validated the customer's feelings, and maintained a warm, helpful tone.",
+        "6-8": "Polite and professional, but lacked deep empathy or sounded slightly scripted.",
+        "3-5": "Tone was somewhat robotic or dismissive of the customer's frustration.",
+        "0-2": "Rude, argumentative, or completely cold and robotic tone."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T4",
+      "name": "Solution Accuracy",
+      "weight": 15,
+      "description": "I wanted to understand the existing partnership ecosystem if there is any for outsourcing the urgent requirements?",
+      "scoring_guide": {
+        "9-10": "Provided a perfectly accurate, complete solution that fixed the root cause of the issue.",
+        "6-8": "Solution was correct but required the customer to do extra work or missed a minor detail.",
+        "3-5": "Provided a partial workaround instead of a real solution, or gave slightly inaccurate info.",
+        "0-2": "Provided completely wrong information or failed to solve the issue at all."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T5",
+      "name": "First Call Resolution",
+      "weight": 12,
+      "description": "If there is an ecosystem exists or they are interested in exploring one...",
+      "scoring_guide": {
+        "9-10": "Resolved the issue on the first call, or smoothly escalated with clear expectations if impossible to resolve.",
+        "6-8": "Resolved the issue, but it took longer than necessary due to inefficiencies.",
+        "3-5": "Had to transfer or schedule a callback due to lack of agent knowledge, poorly setting expectations.",
+        "0-2": "Unnecessary transfer, dropped call, or promised a callback but didn't log it."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T6",
+      "name": "Communication Clarity",
+      "weight": 8,
+      "description": "Are there any upcoming projects or releases where you anticipate needing additional QA capacity or specialized expertise?",
+      "scoring_guide": {
+        "9-10": "Used extremely clear, simple language and guided the customer step-by-step.",
+        "6-8": "Clear communication but used occasional mild jargon or rushed instructions.",
+        "3-5": "Used confusing jargon or gave instructions that were hard to follow.",
+        "0-2": "Highly confusing, overly technical, or entirely incomprehensible instructions."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T7",
+      "name": "Hold & Transfer Protocol",
+      "weight": 7,
+      "description": "Which areas are most relevant for you currently, automation, manual QA, API/integration, mobile, performance, security, or something else?",
+      "scoring_guide": {
+        "9-10": "Followed all hold/transfer protocols perfectly (asked permission, explained, thanked).",
+        "6-8": "Missed one minor step (e.g., didn't explain the reason thoroughly or didn't thank on return).",
+        "3-5": "Placed on hold abruptly or left on hold for an unreasonable time without checking in.",
+        "0-2": "Placed on hold without any warning or transferred the call blindly."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T8",
+      "name": "Compliance",
+      "weight": 8,
+      "description": "If you were to work with an external QA partner, what would be most important for you, technical expertise, flexibility, quick onboarding, cost, or something else?",
+      "scoring_guide": {
+        "9-10": "Read all required disclosures perfectly and adhered to mandatory scripts.",
+        "6-8": "Read disclosures but rushed through them or made a very minor script error.",
+        "3-5": "Missed a mandatory disclosure or significantly deviated from required script.",
+        "0-2": "Completely failed to provide required legal or compliance disclosures."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T9",
+      "name": "Closing Confirmation",
+      "weight": 8,
+      "description": "Based on what we've discussed, do you see any upcoming opportunity where it would make sense for QAble to support you?",
+      "scoring_guide": {
+        "9-10": "Explicitly confirmed the issue was resolved, asked if anything else was needed, and closed warmly.",
+        "6-8": "Closed professionally but forgot to explicitly confirm resolution or ask for other issues.",
+        "3-5": "Rushed the closing or ended the call awkwardly without confirming satisfaction.",
+        "0-2": "Hung up abruptly or ended the call without any closing statement."
+      },
+      "requires_evidence": true
+    },
+    {
+      "id": "P-T10",
+      "name": "Customer Sentiment at Close",
+      "weight": 7,
+      "description": "Who else would be involved, and what would the evaluation/onboarding process look like?",
+      "scoring_guide": {
+        "9-10": "Customer sounded genuinely happy, relieved, and highly satisfied with the service.",
+        "6-8": "Customer sounded neutral and content; the issue was resolved.",
+        "3-5": "Customer still sounded slightly frustrated or confused despite the call ending.",
+        "0-2": "Customer ended the call angry, upset, or actively escalated to a manager."
+      },
+      "requires_evidence": true
+    }
+  ]
+}

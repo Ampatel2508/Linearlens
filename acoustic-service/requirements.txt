@@ -1,0 +1,49 @@
+# LinearLens acoustic sidecar dependencies.
+#
+# These versions are the ones VERIFIED WORKING in the original project's virtualenv
+# (call-analyzer/.venv, Python 3.10.0) - NOT the ones listed in
+# call-analyzer/requirements.txt, whose pins are stale and contradict what is
+# actually installed there (it claims numpy==1.26.4 / scipy==1.13.1).
+#
+# Python 3.10 is required. Note that `py` on some machines defaults to 3.14, which
+# has no wheels for numba/llvmlite/torch - always create the venv with `py -3.10`.
+
+# ---- web ----
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+pydantic==2.7.1
+python-dotenv==1.0.1
+
+# ---- DSP ----
+librosa==0.10.2.post1
+soundfile==0.12.1
+numpy==2.2.6
+scipy==1.15.3
+numba==0.66.0
+llvmlite==0.48.0
+soxr==1.1.0
+audioread==3.1.0
+pooch==1.9.0
+
+# ---- voice quality (openSMILE eGeMAPSv02) ----
+opensmile==2.6.0
+pandas==2.3.3
+
+# ---- emotion recognition (SpeechBrain wav2vec2-IEMOCAP) ----
+# Install the CPU torch wheels FIRST, from the PyTorch index - see README.md.
+torch==2.12.0
+torchaudio==2.11.0
+# speechbrain is pinned EXACTLY on purpose: a Windows compatibility patch in
+# app/acoustic/emotion_recognizer.py replaces the PRIVATE
+# speechbrain.utils.importutils.LazyModule.ensure_module inside a bare except, so a
+# version bump that moves it disables the patch SILENTLY. Same story for
+# huggingface_hub, whose 1.x removal of `use_auth_token` the other patch works around.
+speechbrain==1.1.0
+huggingface_hub==1.17.0
+transformers==5.14.1
+hyperpyyaml==1.2.3
+sentencepiece==0.2.1
+
+# DO NOT add torchvision. emotion_recognizer.py sets sys.modules["torchvision"] = None
+# to dodge incompatible C++ operators on Windows; installing it invites the very
+# failure that patch exists to prevent.

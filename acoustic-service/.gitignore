@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+
+# HuggingFace model caches and SpeechBrain's local checkout of the pretrained model
+# (the latter created by the symlink_to -> copy fallback on Windows). Together these
+# run to ~2 GB, so they must never be committed.
+.hf-cache/
+pretrained_models/
+wav2vec2_checkpoints/
